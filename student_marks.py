@@ -9,7 +9,12 @@ def calculate(marks):
     else:
         result = "Fail"
 
-    return total, percent, result
+    if percent > 60:
+        eligibility = "Eligible"
+    else:
+        eligibility = "Ineligible"
+
+    return total, percent, result, eligibility
 
 
 if __name__ == "__main__":
@@ -23,9 +28,10 @@ if __name__ == "__main__":
         int(sys.argv[6])
     ]
 
-    total, percent, result = calculate(marks)
+    total, percent, result, eligibility = calculate(marks)
 
     print("Student Name:", name)
     print("Total Marks:", total)
     print("Percentage:", percent)
     print("Result:", result)
+    print("Eligibility:", eligibility)
